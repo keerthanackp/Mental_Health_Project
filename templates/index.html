@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mental Health Mood Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>Welcome to Mental Wellness</h1>
+
+    <p>Take care of your mind and understand your emotions.</p>
+
+    <h2>How are you feeling today?</h2>
+
+    <button onclick="selectMood('Happy')">Happy 😊</button>
+    <button onclick="selectMood('Sad')">Sad 😢</button>
+    <button onclick="selectMood('Angry')">Angry 😠</button>
+    <button onclick="selectMood('Anxious')">Anxious 😟</button>
+    <button onclick="selectMood('Calm')">Calm 😌</button>
+
+    <h3 id="result"></h3>
+
+    <h2>Your Mood History</h2>
+
+    <ul id="moodHistory"></ul>
+
+
+<script>
+
+async function selectMood(mood) {
+    try {
+        const response = await fetch("/save_mood", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ mood: mood })
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+            alert("Your mood has been saved successfully!");
+            showHistory();
+        } else {
+            alert(result.error || "Could not save mood.");
+        }
+
+    } catch (error) {
+        alert("Connection error. Please check your Python server.");
+        console.error(error);
+    }
+}
+
+async function showHistory() {
+    try {
+        const response = await fetch("/get_moods");
+        const history = await response.json();
+
+        const list = document.getElementById("moodHistory");
+        list.innerHTML = "";
+
+        history.forEach(function(item) {
+            const li = document.createElement("li");
+            li.textContent = item.mood + " - " + item.date;
+            list.appendChild(li);
+        });
+
+    } catch (error) {
+        console.error("Could not load mood history:", error);
+    }
+}
+
+showHistory();
+
+</script>
+
+</body>
+<h2>Talk to our Mental Wellness Chatbot</h2>
+
+<a href="/chatbot">
+    <button>Start Chatting 💬</button>
+</a>
+</html>
