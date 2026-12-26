@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mental Wellness Chatbot</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eaf6f6;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .chat-container {
+            background: white;
+            width: 90%;
+            max-width: 600px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        #chatbox {
+            height: 350px;
+            overflow-y: auto;
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        input {
+            width: 70%;
+            padding: 12px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #70bdb5;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .user {
+            color: blue;
+            margin: 12px;
+        }
+
+        .bot {
+            color: green;
+            margin: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="chat-container">
+
+        <h1> Mental Wellness Chatbot 💚</h1>
+
+        <p>You can share how you feel. I'm here to listen.</p>
+
+        <div id="chatbox"></div>
+
+        <input
+            type="text"
+            id="message"
+            placeholder="Type your message..."
+            onkeydown="if(event.key==='Enter') sendMessage()"
+        >
+
+        <button onclick="sendMessage()">Send</button>
+
+        <p>
+            This chatbot is not a substitute for professional
+            mental health care or emergency support.
+        </p>
+
+        <a href="/">Back to Mood Tracker</a>
+
+    </div>
+
+    <script>
+
+    async function sendMessage() {
+
+        const input = document.getElementById("message");
+        const message = input.value.trim();
+
+        if (message === "") {
+            return;
+        }
+
+        const chatbox = document.getElementById("chatbox");
+
+        const userMessage = document.createElement("p");
+        userMessage.className = "user";
+        userMessage.textContent = "You: " + message;
+
+        chatbox.appendChild(userMessage);
+
+        input.value = "";
+
+        try {
+
+            const response = await fetch("/chat", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    message: message
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error("Chat request failed");
+            }
+
+            const botMessage = document.createElement("p");
+            botMessage.className = "bot";
+            botMessage.textContent = "Bot: " + data.reply;
+
+            chatbox.appendChild(botMessage);
+
+            chatbox.scrollTop = chatbox.scrollHeight;
+
+        } catch (error) {
+
+            alert("Unable to connect to chatbot.");
+
+            console.error(error);
+        }
+    }
+
+    </script>
+
+</body>
+</html>
