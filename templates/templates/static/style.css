@@ -1,0 +1,90 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #eaf6f6;
+    text-align: center;
+    padding: 40px;
+}
+
+h1 {
+    color: #267c78;
+    font-size: 35px;
+}
+
+p {
+    color: #555555;
+    font-size: 18px;
+}
+
+h2 {
+    color: #355c5a;
+    margin-top: 40px;
+}
+
+button {
+    background-color: #78bdb5;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    margin: 10px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #267c78;
+}
+
+/* Chatbot Design */
+
+.chat-container {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.chat-container h1 {
+    text-align: center;
+    color: #6554a4;
+}
+
+.chat-box {
+    height: 350px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: 10px;
+}
+
+.bot-message {
+    background: #eee9ff;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+}
+
+.chat-input {
+    display: flex;
+    gap: 10px;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.chat-input button {
+    padding: 12px 20px;
+    background: #6554a4;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
